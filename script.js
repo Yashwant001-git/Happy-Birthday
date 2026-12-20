@@ -15,7 +15,6 @@ const stage = document.querySelector(".stage");
 const pageTwo = document.getElementById("pageTwo");
 const pageThree = document.getElementById("pageThree");
 const confettiLayer = document.getElementById("confettiLayer");
-const p2Actions = document.getElementById("p2Actions");
 const yesBtn = document.getElementById("yesBtn");
 const noBtn = document.getElementById("noBtn");
 const noNote = document.getElementById("noNote");
@@ -38,7 +37,6 @@ const NO_MESSAGES = [
   "The universe says this is a “Yes” kind of day ♡",
   "Okay, it can run, but it can't hide ♡",
 ];
-const NO_SETTLE_AT = 5;
 const CONFETTI_COLORS = ["#B87998", "#E5D9F5", "#F4B8C7", "#F2D28C", "#BCA3E3", "#FFF9F7"];
 const FIREWORK_COLORS = ["#FFCE82", "#FF9FBE", "#D9B8FF", "#FFF2D6", "#B9A0FF", "#FFB07C"];
 
@@ -50,7 +48,6 @@ let resetTimer = null;
 
 let pageTwoReady = false;
 let noAttempts = 0;
-let noSettled = false;
 let celebrationStarted = false;
 let confettiTimer = null;
 
@@ -184,96 +181,14 @@ document.addEventListener("keydown", (e) => {
 function initPageTwo() {
   if (pageTwoReady) return;
   pageTwoReady = true;
-  noBtn.style.transform = "";
 }
 
-function getNoDodgeTarget(event) {
-  const aw = p2Actions.clientWidth;
-  const ah = p2Actions.clientHeight;
-  const nw = noBtn.offsetWidth;
-  const nh = noBtn.offsetHeight;
-  if (!aw || !ah || !nw || !nh) return null;
-
-  const nx = noBtn.offsetLeft;
-  const ny = noBtn.offsetTop;
-  const maxLeft = Math.max(0, aw - nw);
-  const maxTop = Math.max(0, ah - nh);
-  const pad = 4;
-  const ys = [Math.min(pad, maxTop), maxTop / 2, Math.max(0, maxTop - pad)];
-  const xs = [Math.min(pad, maxLeft), maxLeft * 0.35, maxLeft / 2, maxLeft * 0.65, Math.max(0, maxLeft - pad)];
-  const yes = {
-    left: yesBtn.offsetLeft,
-    top: yesBtn.offsetTop,
-    right: yesBtn.offsetLeft + yesBtn.offsetWidth,
-    bottom: yesBtn.offsetTop + yesBtn.offsetHeight,
-  };
-  const gap = 4;
-  const options = [];
-
-  xs.forEach((x) => {
-    ys.forEach((y) => {
-      const overlapsYes =
-        x < yes.right + gap &&
-        x + nw > yes.left - gap &&
-        y < yes.bottom + gap &&
-        y + nh > yes.top - gap;
-      if (!overlapsYes) options.push({ x, y });
-    });
-  });
-
-  if (!options.length) return null;
-
-  const current = noBtn.getBoundingClientRect();
-  const originX = typeof event?.clientX === "number" ? event.clientX : current.left + current.width / 2;
-  const originY = typeof event?.clientY === "number" ? event.clientY : current.top + current.height / 2;
-  const actions = p2Actions.getBoundingClientRect();
-
-  options.sort((a, b) => {
-    const da = (actions.left + a.x + nw / 2 - originX) ** 2 + (actions.top + a.y + nh / 2 - originY) ** 2;
-    const db = (actions.left + b.x + nw / 2 - originX) ** 2 + (actions.top + b.y + nh / 2 - originY) ** 2;
-    return db - da;
-  });
-
-  const pick = options[0];
-  return { x: pick.x - nx, y: pick.y - ny };
-}
-
-function dodgeNo(event) {
-  if (!pageTwoReady || noSettled || !pageTwo.classList.contains("show")) return;
-  const target = getNoDodgeTarget(event);
-  if (!target) return;
-  noBtn.style.transform = `translate(${target.x}px, ${target.y}px)`;
-}
-
-function settleNo() {
-  noSettled = true;
-  noAttempts = NO_SETTLE_AT;
-  noBtn.textContent = "Not yet";
-  noBtn.classList.add("is-settled");
-  noBtn.style.transform = "";
-  noNote.textContent = "Okay, “No” gives up — “Yes” is waiting for you ♡";
+function handleNoAttempt() {
+  if (!pageTwoReady || celebrationStarted) return;
+  noBtn.dataset.position = noAttempts;
+  noNote.textContent = NO_MESSAGES[noAttempts];
   noNote.classList.add("is-alert");
-}
-
-function handleNoAttempt(event) {
-  if (!pageTwoReady) return;
-
-  if (noSettled) {
-    noNote.textContent = "“No” has retired — this surprise is staying put ♡";
-    noNote.classList.add("is-alert");
-    return;
-  }
-
-  noAttempts += 1;
-
-  if (noAttempts >= NO_SETTLE_AT) {
-    settleNo();
-    return;
-  }
-
-  noNote.textContent = NO_MESSAGES[noAttempts - 1];
-  noNote.classList.add("is-alert");
-  dodgeNo(event);
+  noAttempts = (noAttempts + 1) % NO_MESSAGES.length;
 }
 
 function launchConfetti() {
@@ -377,15 +292,13 @@ function startWishCountdown() {
   wishBtn.disabled = true;
   wishStep.hidden = true;
   countdownStep.hidden = false;
-  pulseCountdown(3);
-
-  p3Later(() => {
-    if (pageThreePhase === "countdown") pulseCountdown(2);
-  }, 1000);
-
-  p3Later(() => {
-    if (pageThreePhase === "countdown") pulseCountdown(1);
-  }, 2000);
+  const seconds = 5;
+  pulseCountdown(seconds);
+  for (let elapsed = 1; elapsed < seconds; elapsed++) {
+    p3Later(() => {
+      if (pageThreePhase === "countdown") pulseCountdown(seconds - elapsed);
+    }, elapsed * 1000);
+  }
 
   p3Later(() => {
     if (pageThreePhase !== "countdown") return;
@@ -393,7 +306,7 @@ function startWishCountdown() {
     countdownStep.hidden = true;
     blowStep.hidden = false;
     blowBtn.focus({ preventScroll: true });
-  }, 3000);
+  }, seconds * 1000);
 }
 
 function blowCandles() {
@@ -605,8 +518,6 @@ nextBtn.addEventListener("click", goToPageFour);
 
 window.addEventListener("resize", () => {
   if (pageThreeReady) resizeFireworksCanvas();
-  if (!pageTwoReady || !pageTwo.classList.contains("show")) return;
-  noBtn.style.transform = "";
 });
 
 // floating background sparkles
@@ -651,7 +562,7 @@ function initMemoryCards() {
     card.className = 'p4-card';
     const photo = document.createElement('span');
     photo.className = 'p4-photo';
-    photo.textContent = '♡';
+    photo.textContent = ['☀','✿','♡','♫','☻','K'][i];
     const img = document.createElement('img');
     img.alt = `Memory ${i + 1}`;
     img.addEventListener('error', () => { img.hidden = true; });
@@ -692,24 +603,14 @@ function advanceMemory(i) {
     memoryIndex = (memoryIndex + 1) % memories.length;
     memoryClicks++;
     updateMemoryStack();
-    if (memoryClicks >= memories.length) memoryFinish.hidden = false;
+    if (memoryClicks >= memories.length - 1) memoryFinish.hidden = false;
     setTimeout(() => {
       memoryBusy = false;
       memoryCards[memoryIndex].focus({preventScroll:true});
     }, reduced ? 0 : 550);
   }, reduced ? 0 : 550);
 }
-memoryNext.addEventListener('click', () => {
-  memoryNext.disabled = true;
-  const pageFive = document.getElementById('pageFive');
-  pageFour.inert = true;
-  pageFour.setAttribute('aria-hidden', 'true');
-  pageFour.classList.remove('show');
-  pageFive.inert = false;
-  pageFive.setAttribute('aria-hidden', 'false');
-  pageFive.classList.add('show');
-  pageFive.focus({preventScroll:true});
-});
+memoryNext.dataset.next = 'album';
 
 // Final letter: open once, then reveal the editable HTML message.
 const openEnvelope = document.getElementById('openEnvelope');
@@ -717,6 +618,7 @@ const personalLetter = document.getElementById('personalLetter');
 openEnvelope.addEventListener('click', () => {
   if (openEnvelope.disabled) return;
   openEnvelope.disabled = true;
+  setVolume(.025);
   openEnvelope.classList.add('is-open');
   document.getElementById('letterHint').textContent = 'Opening your little letter...';
   setTimeout(() => {
@@ -727,6 +629,7 @@ openEnvelope.addEventListener('click', () => {
     document.getElementById('letterEnding').hidden = false;
     document.getElementById('letterReplay').hidden = false;
     personalLetter.focus({preventScroll:true});
+    personalLetter.scrollIntoView({block:"start"});
   }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1500);
 });
 
@@ -740,6 +643,115 @@ openEnvelope.addEventListener('click', () => {
   hint.textContent = 'Tap the envelope to open it ✧';
   openEnvelope.classList.remove('is-open');
   openEnvelope.disabled = false;
+  setVolume(.08);
   openEnvelope.setAttribute('aria-expanded', 'false');
   openEnvelope.focus();
 });
+
+// Personalize the scrapbook and stars here.
+const scrapbook = [
+  ['memory4.jpg', 'The talks', 'When one story turns into five and we forget where we started.'],
+  ['memory2.jpg', 'The silly bits', 'The jokes that make absolutely no sense to anyone else.'],
+  ['memory5.jpg', 'The best part', 'That moment when we try to stop laughing and make it worse.']
+];
+const birthdayWishes = [
+  'May you get good news on an ordinary Tuesday and smile about it all week.',
+  'May you have the courage to try the thing you keep talking yourself out of.',
+  'May there always be someone who laughs at the same ridiculous things you do.',
+  'May you find time for the things you love, even when life gets busy.',
+  'May your next birthday find you living a little piece of what you wished for today.'
+];
+
+const byId = id => document.getElementById(id);
+scrapbook.forEach(([file, title, caption], i) => {
+  const print = document.createElement('figure');
+  print.innerHTML = '<div><span></span><img alt=""></div><figcaption><strong></strong><p></p></figcaption>';
+  const image = print.querySelector('img');
+  image.onerror = () => image.hidden = true;
+  image.src = 'asset/' + file;
+  print.querySelector('span').textContent = ['♫','☀','✿'][i];
+  print.querySelector('strong').textContent = title;
+  print.querySelector('p').textContent = caption;
+  byId('prints').append(print);
+});
+
+birthdayWishes.forEach((wish, i) => {
+  const star = document.createElement('button');
+  star.setAttribute('aria-label', 'Birthday wish ' + (i+1));
+  star.setAttribute('aria-pressed', 'false');
+  star.addEventListener('click', () => {
+    star.setAttribute('aria-pressed', 'true');
+    byId('wishText').textContent = wish;
+  });
+  byId('stars').append(star);
+  star.textContent = '✦';
+  star.style.left = [9,29,49,70,91][i] + '%';
+  star.style.top = [62,24,56,16,46][i] + '%';
+});
+
+document.querySelectorAll('[data-next]').forEach(button => {
+  button.addEventListener('click', () => {
+    const from = button.closest('section');
+    const to = byId(button.dataset.next);
+    from.inert = true;
+    from.setAttribute('aria-hidden','true');
+    from.classList.remove('show');
+    to.inert = false;
+    to.setAttribute('aria-hidden','false');
+    to.classList.add('show');
+    to.scrollTop = 0;
+    to.focus({preventScroll:true});
+    stopFireworks();
+    const reading = to.id === 'pageFive' && !personalLetter.hidden;
+    setVolume(reading ? .025 : .08);
+    if (reading) personalLetter.scrollIntoView({block:'start'});
+    if (to.id === 'finale') {
+      to.prepend(fireworksCanvas);
+      startFireworks();
+    }
+  });
+});
+byId('again').onclick = () => location.reload();
+
+// A quiet, looping music-box melody. Start only on request.
+let audio, volume, musicTimer, level = .08;
+function setVolume(value) {
+  level = value;
+  if (volume) volume.gain.setTargetAtTime(value, audio.currentTime, .25);
+}
+function playPhrase() {
+  const notes = [60,64,67,72,71,67,64,0,57,64,69,72,76,72,69,0,
+                 53,60,65,69,72,69,65,64,55,62,67,71,72,67,60,0];
+  notes.forEach((note,i) => {
+    if (!note) return;
+    const t = audio.currentTime + i * .43;
+    const tone = audio.createOscillator();
+    const gain = audio.createGain();
+    tone.frequency.value = 440 * 2 ** ((note-69)/12);
+    gain.gain.setValueAtTime(0,t);
+    gain.gain.linearRampToValueAtTime(.7,t+.018);
+    gain.gain.exponentialRampToValueAtTime(.001,t+1.8);
+    tone.connect(gain).connect(volume);
+    tone.start(t);
+    tone.stop(t+1.85);
+  });
+  musicTimer = setTimeout(playPhrase, notes.length * 430);
+}
+const music = byId('music');
+music.hidden = !window.AudioContext;
+music.onclick = () => {
+  if (audio) {
+    clearTimeout(musicTimer);
+    audio.close();
+    audio = volume = null;
+  } else {
+    audio = new AudioContext();
+    audio.resume();
+    volume = audio.createGain();
+    volume.gain.value = level;
+    volume.connect(audio.destination);
+    playPhrase();
+  }
+  music.textContent = audio ? '♫ Music on' : '♫ Music off';
+  music.setAttribute('aria-pressed',String(!!audio));
+};

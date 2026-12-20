@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Little Secret · For You</title>
+  <title>Happy Birthday, Khushi · From Yash</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <button id="music" aria-pressed="false">♫ Music off</button>
   <div class="sky" id="sky"></div>
 
   <div class="stage">
@@ -17,7 +18,7 @@
       <section class="invitation__portrait">
         <div class="arch-frame">
           <div class="arch">
-            <span class="arch-fallback" aria-hidden="true">♡</span>
+            <span class="arch-fallback" aria-hidden="true">K</span>
             <img
               src="asset/img1.avif"
               alt="A portrait for you"
@@ -31,8 +32,8 @@
         </div>
 
         <div class="portrait-copy">
-          <h1 class="portrait-title">To someone special.</h1>
-          <p class="portrait-sub">Today is all about you.</p>
+          <h1 class="portrait-title">For Khushi,</h1>
+          <p class="portrait-sub">A birthday invitation from Yash</p>
         </div>
       </section>
 
@@ -98,7 +99,7 @@
           </svg>
         </div>
 
-        <h2 class="title">A little secret, just for you.</h2>
+        <h2 class="title">Your birthday vault.</h2>
         <p class="subtitle" id="subtitle" role="status" aria-live="polite">
           Enter the four digits to begin your surprise.
         </p>
@@ -136,6 +137,7 @@
 
   <section class="page-two" id="pageTwo" aria-hidden="true" inert>
     <div class="p2-confetti" id="confettiLayer" aria-hidden="true"></div>
+    <div class="balloons" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
     <span class="p2-deco p2-deco--1" aria-hidden="true">♡</span>
     <span class="p2-deco p2-deco--2" aria-hidden="true">✦</span>
@@ -176,6 +178,7 @@
 
   <section class="page-three" id="pageThree" aria-hidden="true" inert>
     <div class="p3-sky" aria-hidden="true">
+      <div class="lanterns"><i></i><i></i><i></i><i></i></div>
       <span class="p3-star" style="--x: 8%; --y: 17%; --s: 3px; --d: 5.2s; --delay: -1.4s"></span>
       <span class="p3-star" style="--x: 19%; --y: 34%; --s: 2px; --d: 4.4s; --delay: -3.1s"></span>
       <span class="p3-star" style="--x: 31%; --y: 11%; --s: 2px; --d: 6s; --delay: -0.8s"></span>
@@ -202,11 +205,23 @@
           <desc id="p3CakeDesc">A pastel pink cake decorated with icing, pearls and hearts, glowing in candlelight.</desc>
 
           <defs>
-            <linearGradient id="p3SpongeGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#f8e1d5" />
-              <stop offset="0.55" stop-color="#eec9ba" />
-              <stop offset="1" stop-color="#e2b1a3" />
+            <linearGradient id="p3SpongeGrad">
+              <stop stop-color="#ae5173"/><stop offset=".12" stop-color="#ed8fab"/>
+              <stop offset=".37" stop-color="#ffd4d7"/><stop offset=".67" stop-color="#f7b3c6"/>
+              <stop offset=".9" stop-color="#df789b"/><stop offset="1" stop-color="#aa4b70"/>
             </linearGradient>
+            <linearGradient id="wax">
+              <stop stop-color="#64204e" stop-opacity=".46"/><stop offset=".32" stop-color="white" stop-opacity=".5"/>
+              <stop offset=".6" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="#66274b" stop-opacity=".48"/>
+            </linearGradient>
+            <radialGradient id="pearl" cx=".35" cy=".25" r=".8">
+              <stop stop-color="white"/><stop offset=".65" stop-color="#ffe9d1"/><stop offset="1" stop-color="#bc715e"/>
+            </radialGradient>
+            <g id="trim">
+              <path d="M0 0 Q23 29 46 0" fill="none" stroke="#fff4df" stroke-width="4"/>
+              <circle r="5" fill="url(#pearl)"/>
+              <circle cx="23" cy="16" r="3" fill="url(#p3GoldGrad)"/>
+            </g>
             <linearGradient id="p3FrostingGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#fff5f6" />
               <stop offset="0.48" stop-color="#f8d5de" />
@@ -261,7 +276,7 @@
               </feMerge>
             </filter>
             <filter id="p3CakeDrop" x="-35%" y="-25%" width="170%" height="180%">
-              <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#06030b" flood-opacity="0.55" />
+              <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#7f3857" flood-opacity="0.38" />
             </filter>
             <path id="p3HeartShape" d="M0 7C-2 4-10 0-10-5.4C-10-9-7.5-11-4.8-11C-2.7-11-1.2-9.7 0-7.6C1.2-9.7 2.7-11 4.8-11C7.5-11 10-9 10-5.4C10 0 2 4 0 7Z" />
             <g id="p3Rosette">
@@ -384,10 +399,22 @@
             <use href="#p3HeartShape" transform="translate(295 241) scale(0.55)" fill="#ffce82" />
           </g>
 
+          <g aria-hidden="true">
+            <g transform="translate(99 470)">
+              <use href="#trim"/><use href="#trim" x="46"/><use href="#trim" x="92"/>
+              <use href="#trim" x="138"/><use href="#trim" x="184"/><use href="#trim" x="230"/>
+              <use href="#trim" x="276"/><circle cx="322" r="5" fill="url(#pearl)"/>
+            </g>
+            <rect x="182" y="458" width="156" height="53" rx="26" fill="#fff5e9" stroke="#d69751" stroke-width="3"/>
+            <text x="260" y="494" text-anchor="middle" font-family="Caveat,Georgia,serif" font-style="italic" font-size="31" fill="#9b375f">Khushi</text>
+            <path d="M144 379 Q260 395 376 379 M179 275 Q260 285 341 275" fill="none" stroke="url(#p3GoldGrad)" stroke-width="5" stroke-linecap="round"/>
+          </g>
           <ellipse class="p3-candle-aura" cx="260" cy="158" rx="170" ry="94" fill="url(#p3CandleAuraGrad)" filter="url(#p3SoftBlur)" />
 
           <g class="p3-candle p3-candle--1" data-candle="1" transform="translate(188 0)">
-            <rect x="-5.5" y="146" width="11" height="62" rx="5" fill="url(#p3StripeRose)" stroke="#8e506c" stroke-opacity="0.25" stroke-width="0.7" />
+            <rect x="-7" y="146" width="14" height="62" rx="5" fill="url(#p3StripeRose)" stroke="#8e506c" stroke-opacity="0.25" stroke-width="0.7" />
+            <rect x="-7" y="146" width="14" height="62" rx="5" fill="url(#wax)"/>
+            <ellipse cy="148" rx="6" ry="2.6" fill="#fff0ce"/>
             <path d="M-2.8 150V203" stroke="#fff4f7" stroke-width="1.4" stroke-linecap="round" opacity="0.45" />
             <ellipse cx="0" cy="207" rx="8.5" ry="3" fill="#f8d4df" opacity="0.9" />
             <line x1="0" y1="146" x2="0" y2="136" stroke="#5a3442" stroke-width="1.7" stroke-linecap="round" />
@@ -395,7 +422,7 @@
               <g class="p3-flame">
                 <ellipse class="p3-flame__halo" cx="0" cy="-18" rx="24" ry="29" fill="#ffce82" opacity="0.25" filter="url(#p3SoftBlur)" />
                 <g class="p3-flame__motion">
-                  <path class="p3-flame__outer" d="M0 0C-8-7-11-18-4-28C-2-31-1-35 0-38C4-33 10-25 8-15C7-6 4-2 0 0Z" fill="url(#p3FlameOuterGrad)" filter="url(#p3FlameGlow)" />
+                  <path class="p3-flame__outer" d="M0 0C-13-3-12-16-6-25Q0-35-1-43C3-37 13-22 11-12Q10-2 0 0Z" fill="url(#p3FlameOuterGrad)" filter="url(#p3FlameGlow)" />
                   <path class="p3-flame__inner" d="M0-4C-4-9-4-17 0-24C4-17 4-9 0-4Z" fill="url(#p3FlameInnerGrad)" />
                 </g>
               </g>
@@ -409,7 +436,9 @@
           </g>
 
           <g class="p3-candle p3-candle--2" data-candle="2" transform="translate(224 0)">
-            <rect x="-5.5" y="154" width="11" height="54" rx="5" fill="url(#p3StripeGold)" stroke="#9a6b34" stroke-opacity="0.24" stroke-width="0.7" />
+            <rect x="-7" y="154" width="14" height="54" rx="5" fill="url(#p3StripeGold)" stroke="#9a6b34" stroke-opacity="0.24" stroke-width="0.7" />
+            <rect x="-7" y="154" width="14" height="54" rx="5" fill="url(#wax)"/>
+            <ellipse cy="156" rx="6" ry="2.6" fill="#fff0ce"/>
             <path d="M-2.8 158V203" stroke="#fff8df" stroke-width="1.4" stroke-linecap="round" opacity="0.5" />
             <ellipse cx="0" cy="207" rx="8.5" ry="3" fill="#f8d4df" opacity="0.9" />
             <line x1="0" y1="154" x2="0" y2="144" stroke="#5a3442" stroke-width="1.7" stroke-linecap="round" />
@@ -417,7 +446,7 @@
               <g class="p3-flame">
                 <ellipse class="p3-flame__halo" cx="0" cy="-18" rx="23" ry="28" fill="#ffce82" opacity="0.24" filter="url(#p3SoftBlur)" />
                 <g class="p3-flame__motion">
-                  <path class="p3-flame__outer" d="M0 0C-8-7-11-18-4-28C-2-31-1-35 0-38C4-33 10-25 8-15C7-6 4-2 0 0Z" fill="url(#p3FlameOuterGrad)" filter="url(#p3FlameGlow)" />
+                  <path class="p3-flame__outer" d="M0 0C-13-3-12-16-6-25Q0-35-1-43C3-37 13-22 11-12Q10-2 0 0Z" fill="url(#p3FlameOuterGrad)" filter="url(#p3FlameGlow)" />
                   <path class="p3-flame__inner" d="M0-4C-4-9-4-17 0-24C4-17 4-9 0-4Z" fill="url(#p3FlameInnerGrad)" />
                 </g>
               </g>
@@ -431,7 +460,9 @@
           </g>
 
           <g class="p3-candle p3-candle--3" data-candle="3" transform="translate(260 0)">
-            <rect x="-5.5" y="138" width="11" height="70" rx="5" fill="url(#p3StripeLav)" stroke="#6f5794" stroke-opacity="0.24" stroke-width="0.7" />
+            <rect x="-7" y="138" width="14" height="70" rx="5" fill="url(#p3StripeLav)" stroke="#6f5794" stroke-opacity="0.24" stroke-width="0.7" />
+            <rect x="-7" y="138" width="14" height="70" rx="5" fill="url(#wax)"/>
+            <ellipse cy="140" rx="6" ry="2.6" fill="#fff0ce"/>
             <path d="M-2.8 142V203" stroke="#fbf6ff" stroke-width="1.4" stroke-linecap="round" opacity="0.48" />
             <ellipse cx="0" cy="207" rx="8.5" ry="3" fill="#f8d4df" opacity="0.9" />
             <line x1="0" y1="138" x2="0" y2="128" stroke="#5a3442" stroke-width="1.7" stroke-linecap="round" />
@@ -439,7 +470,7 @@
               <g class="p3-flame">
                 <ellipse class="p3-flame__halo" cx="0" cy="-18" rx="26" ry="31" fill="#ffce82" opacity="0.27" filter="url(#p3SoftBlur)" />
                 <g class="p3-flame__motion">
-                  <path class="p3-flame__outer" d="M0 0C-8-7-11-18-4-28C-2-31-1-35 0-38C4-33 10-25 8-15C7-6 4-2 0 0Z" fill="url(#p3FlameOuterGrad)" filter="url(#p3FlameGlow)" />
+                  <path class="p3-flame__outer" d="M0 0C-13-3-12-16-6-25Q0-35-1-43C3-37 13-22 11-12Q10-2 0 0Z" fill="url(#p3FlameOuterGrad)" filter="url(#p3FlameGlow)" />
                   <path class="p3-flame__inner" d="M0-4C-4-9-4-17 0-24C4-17 4-9 0-4Z" fill="url(#p3FlameInnerGrad)" />
                 </g>
               </g>
@@ -453,7 +484,9 @@
           </g>
 
           <g class="p3-candle p3-candle--4" data-candle="4" transform="translate(296 0)">
-            <rect x="-5.5" y="151" width="11" height="57" rx="5" fill="url(#p3StripeRose)" stroke="#8e506c" stroke-opacity="0.25" stroke-width="0.7" />
+            <rect x="-7" y="151" width="14" height="57" rx="5" fill="url(#p3StripeRose)" stroke="#8e506c" stroke-opacity="0.25" stroke-width="0.7" />
+            <rect x="-7" y="151" width="14" height="57" rx="5" fill="url(#wax)"/>
+            <ellipse cy="153" rx="6" ry="2.6" fill="#fff0ce"/>
             <path d="M-2.8 155V203" stroke="#fff4f7" stroke-width="1.4" stroke-linecap="round" opacity="0.45" />
             <ellipse cx="0" cy="207" rx="8.5" ry="3" fill="#f8d4df" opacity="0.9" />
             <line x1="0" y1="151" x2="0" y2="141" stroke="#5a3442" stroke-width="1.7" stroke-linecap="round" />
@@ -461,7 +494,7 @@
               <g class="p3-flame">
                 <ellipse class="p3-flame__halo" cx="0" cy="-18" rx="24" ry="29" fill="#ffce82" opacity="0.25" filter="url(#p3SoftBlur)" />
                 <g class="p3-flame__motion">
-                  <path class="p3-flame__outer" d="M0 0C-8-7-11-18-4-28C-2-31-1-35 0-38C4-33 10-25 8-15C7-6 4-2 0 0Z" fill="url(#p3FlameOuterGrad)" filter="url(#p3FlameGlow)" />
+                  <path class="p3-flame__outer" d="M0 0C-13-3-12-16-6-25Q0-35-1-43C3-37 13-22 11-12Q10-2 0 0Z" fill="url(#p3FlameOuterGrad)" filter="url(#p3FlameGlow)" />
                   <path class="p3-flame__inner" d="M0-4C-4-9-4-17 0-24C4-17 4-9 0-4Z" fill="url(#p3FlameInnerGrad)" />
                 </g>
               </g>
@@ -475,7 +508,9 @@
           </g>
 
           <g class="p3-candle p3-candle--5" data-candle="5" transform="translate(332 0)">
-            <rect x="-5.5" y="147" width="11" height="61" rx="5" fill="url(#p3StripeGold)" stroke="#9a6b34" stroke-opacity="0.24" stroke-width="0.7" />
+            <rect x="-7" y="147" width="14" height="61" rx="5" fill="url(#p3StripeGold)" stroke="#9a6b34" stroke-opacity="0.24" stroke-width="0.7" />
+            <rect x="-7" y="147" width="14" height="61" rx="5" fill="url(#wax)"/>
+            <ellipse cy="149" rx="6" ry="2.6" fill="#fff0ce"/>
             <path d="M-2.8 151V203" stroke="#fff8df" stroke-width="1.4" stroke-linecap="round" opacity="0.5" />
             <ellipse cx="0" cy="207" rx="8.5" ry="3" fill="#f8d4df" opacity="0.9" />
             <line x1="0" y1="147" x2="0" y2="137" stroke="#5a3442" stroke-width="1.7" stroke-linecap="round" />
@@ -483,7 +518,7 @@
               <g class="p3-flame">
                 <ellipse class="p3-flame__halo" cx="0" cy="-18" rx="24" ry="29" fill="#ffce82" opacity="0.25" filter="url(#p3SoftBlur)" />
                 <g class="p3-flame__motion">
-                  <path class="p3-flame__outer" d="M0 0C-8-7-11-18-4-28C-2-31-1-35 0-38C4-33 10-25 8-15C7-6 4-2 0 0Z" fill="url(#p3FlameOuterGrad)" filter="url(#p3FlameGlow)" />
+                  <path class="p3-flame__outer" d="M0 0C-13-3-12-16-6-25Q0-35-1-43C3-37 13-22 11-12Q10-2 0 0Z" fill="url(#p3FlameOuterGrad)" filter="url(#p3FlameGlow)" />
                   <path class="p3-flame__inner" d="M0-4C-4-9-4-17 0-24C4-17 4-9 0-4Z" fill="url(#p3FlameInnerGrad)" />
                 </g>
               </g>
@@ -506,7 +541,7 @@
 
         <div class="p3-step p3-countdown" id="countdownStep" hidden>
           <p class="p3-wishline">Make your wish...</p>
-          <div class="p3-countdown-number" id="countdownNumber" aria-live="assertive">3</div>
+          <div class="p3-countdown-number" id="countdownNumber" aria-live="assertive"></div>
         </div>
 
         <div class="p3-step" id="blowStep" hidden>
@@ -536,22 +571,41 @@
       <p id="memoryCounter" class="p4-counter" aria-live="polite">01 / 06</p>
       <p id="memoryInstruction" class="p4-text">Tap the card to discover the next one ♡</p>
       <div id="memoryFinish" class="p4-finish" hidden>
-        <button type="button" id="memoryNext" class="p4-next">Ready for the next surprise? ♡</button>
+        <button type="button" id="memoryNext" class="p4-next">Open the scrapbook →</button>
       </div>
+    </div>
+  </section>
+  <section id="album" class="page-four " inert aria-hidden="true" tabindex="-1">
+    <div class="chapter">
+      <p class="label">From the scrapbook</p>
+      <h2 class="p4-title">Little things <em>I’ll remember.</em></h2>
+      <div id="prints"></div>
+      <button class="p4-next" data-next="wishes">Look up at the stars →</button>
+    </div>
+  </section>
+  <section id="wishes" class="page-four night" inert aria-hidden="true" tabindex="-1">
+    <div class="chapter">
+      <p class="label">Pick a star</p>
+      <h2 class="p4-title">My wishes <em>for you.</em></h2>
+      <div id="stars">
+        <svg viewBox="0 0 100 50" aria-hidden="true"><path d="M9 31L29 12 49 28 70 8 91 23" fill="none" stroke="#ffedb688" stroke-width=".4" stroke-dasharray="1 1"/></svg>
+      </div>
+      <p class="message" id="wishText" aria-live="polite">You made a wish with the candles. I made five for you.</p>
+      <button class="p4-next" data-next="pageFive">Read your birthday letter →</button>
     </div>
   </section>
   <section class="page-four page-five" id="pageFive" aria-hidden="true" inert tabindex="-1">
     <div class="p5-inner">
       <div class="p5-sparkles" aria-hidden="true"><span>✿</span><span>✧</span><span>✦</span><span>☺</span></div>
       <p class="p5-kicker">A little birthday keepsake</p>
-      <h2 class="p4-title">Before you <em>go...</em></h2>
+      <h2 class="p4-title">A letter <em>for you.</em></h2>
       <p class="p4-text">There's a little something I wanted you to read.</p>
       <div class="p5-scene" id="letterScene">
         <figure class="p5-photo p5-photo-first"><img src="asset/memory1.jpg" alt="" onerror="this.hidden=true"><figcaption>little moments</figcaption></figure>
         <figure class="p5-photo p5-photo-second"><img src="asset/memory2.jpg" alt="" onerror="this.hidden=true"><figcaption>happy memories</figcaption></figure>
         <button type="button" class="p5-envelope" id="openEnvelope" aria-label="Open your letter" aria-expanded="false" aria-controls="personalLetter">
           <span class="p5-paper"><span>A little note ✧</span><small>Especially for your birthday</small></span>
-          <span class="p5-front"></span><span class="p5-fold"></span><span class="p5-flap"></span><span class="p5-seal">✿</span><span class="p5-address">To an amazing friend</span>
+          <span class="p5-front"></span><span class="p5-fold"></span><span class="p5-flap"></span><span class="p5-seal">✿</span><span class="p5-address">For Khushi, from Yash</span>
         </button>
       </div>
       <p id="letterHint" class="p4-text">Tap the envelope to open it ✧</p>
@@ -561,17 +615,29 @@
         <h3>Dear Khushi,</h3>
         <div class="p5-lined">
           <!-- Replace this paragraph with your own letter. Add more paragraphs as needed. -->
-          <p>Your personal message goes here.</p>
+          <p>I sat down to write you a birthday message and somehow ended up building a whole website. Typical me, I know.</p>
+          <p>My favourite part was picking the six things that make you, you. I kept coming back to the way a completely random conversation with you can turn an ordinary day into a good one.</p>
+          <p>I don’t think I say this often enough, but I’m really glad we’re friends.</p>
+          <p>This year, I hope you get to call someone and say, “Guess what? I did it!” about that one thing you’ve been quietly working towards. I’ll be cheering for you.</p>
+          <p>Happy birthday, Khushi. Save me a slice!</p>
         </div>
         <p class="p5-signature">Your friend,<br>Yash</p>
-        <div class="p5-keepsake"><figure class="p5-photo"><img src="asset/memory3.jpg" alt="" onerror="this.hidden=true"><figcaption>a little memory</figcaption></figure><aside class="p5-sticky">P.S. Stay awesome and keep smiling! ✿</aside></div>
+        <div class="p5-keepsake"><figure class="p5-photo"><img src="asset/memory3.jpg" alt="" onerror="this.hidden=true"><figcaption>a little memory</figcaption></figure><aside class="p5-sticky">P.S. A corner piece, please. Extra frosting.</aside></div>
         <div class="p5-heart" aria-hidden="true">✧ ─ ✿ ─ ✧</div>
       </article>
-      <p class="p4-text" id="letterEnding" hidden>Happy Birthday! ✧</p>
+      <p class="p4-text" id="letterEnding" hidden><button class="p4-next" data-next="finale">One last surprise ✧</button></p>
       <button type="button" class="p5-replay" id="letterReplay" hidden>Fold the letter again</button>
     </div>
   </section>
 
+  <section id="finale" class="page-four night" inert aria-hidden="true" tabindex="-1">
+    <div class="chapter">
+      <h2 class="p4-title">Happy birthday, <em>Khushi!</em></h2>
+      <p class="message">Here’s to more random conversations, big laughs and birthdays together.<br>♡ Yash</p>
+      <button class="p4-next" data-next="pageFive">Read the letter again</button>
+      <button class="p4-next" id="again">Start over</button>
+    </div>
+  </section>
   <script src="script.js"></script>
 </body>
 </html>
