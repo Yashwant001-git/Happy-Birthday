@@ -539,12 +539,12 @@ for (let i = 0; i < count; i++) {
 
 // Chapter 04: edit these six photographs and messages to personalize the deck.
 const memories = [
-  { image: 'asset/memory1.jpg', title: 'That beautiful smile.', description: 'Some smiles make the whole day a little better. Yours does.' },
-  { image: 'asset/memory2.jpg', title: 'Your little craziness.', description: 'Life would be a lot more boring without it.' },
-  { image: 'asset/memory3.jpg', title: 'Your kind heart.', description: 'Never lose that beautiful kindness in you.' },
-  { image: 'asset/memory4.jpg', title: 'Your endless talks.', description: 'Even the most random conversations become memories.' },
-  { image: 'asset/memory5.jpg', title: 'The way you laugh.', description: 'A little happiness that deserves to last forever.' },
-  { image: 'asset/memory6.jpg', title: 'Just being you.', description: "Never change who you are. You're special in your own way." }
+  { image: 'asset/07.jpeg', title: 'That beautiful smile.', description: 'Some smiles make the whole day a little better. Yours does.' },
+  { image: 'asset/05.jpeg', title: 'Your little craziness.', description: 'Life would be a lot more boring without it.' },
+  { image: 'asset/08.jpeg', title: 'Your kind heart.', description: 'Never lose that beautiful kindness in you.' },
+  { image: 'asset/03.jpeg', title: 'Your endless talks.', description: 'Even the most random conversations become memories.' },
+  { image: 'asset/09.jpeg', title: 'The way you laugh.', description: 'A little happiness that deserves to last forever.' },
+  { image: 'asset/04.jpeg', title: 'Just being you.', description: "Never change who you are. You're special in your own way." }
 ];
 const memoryDeck = document.getElementById('memoryDeck');
 const memoryProgress = document.getElementById('memoryProgress');
@@ -650,14 +650,14 @@ openEnvelope.addEventListener('click', () => {
 
 // Personalize the scrapbook and stars here.
 const scrapbook = [
-  ['memory4.jpg', 'The talks', 'When one story turns into five and we forget where we started.'],
-  ['memory2.jpg', 'The silly bits', 'The jokes that make absolutely no sense to anyone else.'],
-  ['memory5.jpg', 'The best part', 'That moment when we try to stop laughing and make it worse.']
+  ['memory4.jpg', 'The talks', 'I liked the moment when we sat in park and talked for hours.'],
+  ['memory2.jpg', 'The silly bits', 'All the gossip we share about other people.'],
+  ['memory5.jpg', 'The best part', 'The bond we developed in just a few days.']
 ];
 const birthdayWishes = [
   'May you get good news on an ordinary Tuesday and smile about it all week.',
   'May you have the courage to try the thing you keep talking yourself out of.',
-  'May there always be someone who laughs at the same ridiculous things you do.',
+  'May there always be someone who laughs at the same ridiculous things you do (Me).',
   'May you find time for the things you love, even when life gets busy.',
   'May your next birthday find you living a little piece of what you wished for today.'
 ];
